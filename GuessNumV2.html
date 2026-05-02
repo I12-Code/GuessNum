@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+
+
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <title>Guess Number</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<style>
+  body {
+    background-color: #0f0f0f;
+    color: #ff5c00;
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    text-valign: center;
+    font-size: 16px;
+  }
+  button {
+    background-color: #0f0f0f;
+    color: #ff5d01;
+    border: 2px solid #ff5c00;
+    font-family: monospace;
+    font-size: 20px;
+    size: 20px;
+    padding: 10px 20px;
+    display: block;
+    margin: 0 auto;
+  }
+  input {
+    background-color: #0f0f0f;
+    color: #ff5d01;
+    border: 2px solid #ff5c00;
+    font-family: monospace;
+    font-size: 20px;
+    size: 20px;
+    padding: 10px 20px;
+    display: block;
+    margin: 0 auto;
+  }
+</style>
+
+<body>
+  <h1 id="display">Welcome to...</h1>
+  <button id="btn1" onclick="dialog2()">continue</button>
+  <div id="container1"></div><div id="container2"></div>
+</body>
+
+<script>
+  
+  let rgn;
+  function rng() {
+    rgn = Math.floor(Math.random() * 696) + 1;
+  }  
+  let attempt = 0;
+  
+  function dialog2() {
+    let b1 = document.getElementById("btn1");
+    let b2 = document.createElement("button");
+    let dil2 = "Number Guesser!";
+    
+    document.getElementById("display").textContent = dil2;
+    
+    b2.textContent = "continue";
+    b2.id = "btn2";
+    b2.onclick = dialog3;
+    b1.replaceWith(b2);
+  }
+  
+  function dialog3() {
+    let b2 = document.getElementById("btn2");
+    let b3 = document.createElement("button");
+    let dil3 = "Guess the number I'm thinking between 1 to 696...";
+    
+    document.getElementById("display").textContent = dil3;
+    
+    b3.textContent = "continue";
+    b3.id = "btn3";
+    b3.onclick = mainGame;
+    b2.replaceWith(b3);
+  }
+  
+  function mainGame() {
+    rng()
+    attempt = 0;
+    document.getElementById("display").textContent = "Guess!";
+    let btn = document.getElementById("btn3");
+    let rtry = document.getElementById("retry");
+    if (btn) {
+      btn.remove();
+    }
+    else if (rtry) {
+      rtry.remove();
+    }
+    
+    let inp = document.createElement("input");
+    inp.id = "guess";
+    inp.type = "number";
+    let ntr = document.createElement("button");
+    ntr.textContent = "Submit";
+    ntr.id = "triger";
+    ntr.onclick = evaluator;
+    
+    document.getElementById("container1").appendChild(inp);
+    document.getElementById("container2").appendChild(ntr);
+  }
+  function evaluator() {
+    let input = Number(document.getElementById("guess").value);
+    
+    if (input === rgn) {
+      attempt++
+      document.getElementById("display").textContent = "Correct! It was " + rgn + ". It took you " + attempt + " attempt/s";
+      document.getElementById("guess").remove();
+      let triger = document.getElementById("triger");
+      let retry = document.createElement("button");
+      retry.textContent = "Play Again!";
+      retry.id = "retry";
+      retry.onclick = mainGame;
+      triger.replaceWith(retry);
+    }
+    else if (input > rgn) {
+      attempt++
+      document.getElementById("display").textContent = "Too high... Try lower";
+    }
+    else if (input < rgn) {
+      attempt++
+      document.getElementById("display").textContent = "Not quite... Try higher";
+    }
+    if (input === 523731415926535) {
+      alert (rgn)
+    }
+  }
+</script>
+
+
+</html>
